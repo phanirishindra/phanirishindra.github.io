@@ -1,0 +1,26 @@
+{
+  "files": {
+    "main.css": "./static/css/main.ee2ce473.css",
+    "main.js": "./static/js/main.10b2fd64.js",
+    "hero-3d.js": "./static/js/hero-3d.d8c19aaf.chunk.js",
+    "static/js/453.b05d8aa5.chunk.js": "./static/js/453.b05d8aa5.chunk.js",
+    "static/js/408.7c8e32b2.chunk.js": "./static/js/408.7c8e32b2.chunk.js",
+    "static/media/bg-light.png": "./static/media/bg-light.bac0efb485244a522981.png",
+    "static/media/bg-dark.png": "./static/media/bg-dark.f420c6b8458af72de935.png",
+    "static/media/proj-vector.png": "./static/media/proj-vector.6224376f6d032546851f.png",
+    "static/media/proj-crawl.png": "./static/media/proj-crawl.aaf1c96c4830f2f2bf3c.png",
+    "static/media/proj-vectorless.png": "./static/media/proj-vectorless.e85cb7a8c120165d5605.png",
+    "static/media/proj-zentraa.png": "./static/media/proj-zentraa.e8452b020f96d8cd1818.png",
+    "static/media/proj-pruning.png": "./static/media/proj-pruning.75a02fce76095dda8c5d.png",
+    "index.html": "./index.html",
+    "main.ee2ce473.css.map": "./static/css/main.ee2ce473.css.map",
+    "main.10b2fd64.js.map": "./static/js/main.10b2fd64.js.map",
+    "hero-3d.d8c19aaf.chunk.js.map": "./static/js/hero-3d.d8c19aaf.chunk.js.map",
+    "453.b05d8aa5.chunk.js.map": "./static/js/453.b05d8aa5.chunk.js.map",
+    "408.7c8e32b2.chunk.js.map": "./static/js/408.7c8e32b2.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ee2ce473.css",
+    "static/js/main.10b2fd64.js"
+  ]
+}
