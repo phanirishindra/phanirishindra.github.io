@@ -1,0 +1,271 @@
+// =============================================================
+// Hero background layers, from back to front:
+//   .hero-3d__bg        the original wave artwork (bg-dark.png / bg-light.png)
+//   .hero-3d__fallback  the static globe picture (SVG)
+//   .hero-3d__scene     the live 3D canvas, faded in once it is ready
+// When the 3D scene is ready, the artwork and the static globe fade out.
+// =============================================================
+
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-3d__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg-dark.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+.hero-3d__bg,
+.hero-3d__fallback {
+  transition: opacity 0.6s ease;
+}
+
+// The 3D scene is ready: fade the static layers out, then hide them so the browser stops painting them.
+.hero-3d.is-ready .hero-3d__bg,
+.hero-3d.is-ready .hero-3d__fallback {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+}
+
+.hero-3d__scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.hero-3d.is-ready .hero-3d__scene {
+  opacity: 1;
+}
+
+.hero-3d__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-3d__gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// ---------- Static globe (fallback) ----------
+
+.hero-3d__fallback {
+  position: absolute;
+  top: 48.5%;
+  left: 76%;
+  height: 80%;
+  max-height: 680px;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.hero-3d__glow-stop {
+  stop-color: #8f4dff;
+}
+
+.hero-3d__ink-a {
+  stop-color: #ff4fe8;
+}
+
+.hero-3d__ink-b {
+  stop-color: #7b5cff;
+}
+
+.light-mode {
+  .hero-3d__glow-stop {
+    stop-color: #b9a2f5;
+  }
+
+  .hero-3d__ink-a {
+    stop-color: #b000d8;
+  }
+
+  .hero-3d__ink-b {
+    stop-color: #4a2fc9;
+  }
+}
+
+// Phones and small windows: the globe sits faintly behind the text, top right.
+@media (max-width: 899px) {
+  .hero-3d__fallback {
+    top: 70px;
+    left: auto;
+    right: -22%;
+    width: min(95vw, 520px);
+    height: auto;
+    transform: none;
+    opacity: 0.4;
+  }
+}
+
+// ---------- Hero text: gentle parallax while the 3D scene runs ----------
+
+.about-section.hero-3d--parallax .content {
+  // The text drifts a few pixels against the mouse (the 3D scene drifts with it),
+  // and floats up and fades as the hero scrolls away.
+  transform: translate3d(calc(var(--hero-px, 0) * -14px), calc(var(--hero-py, 0) * 9px), 0);
+  translate: 0 calc(var(--hero-scroll, 0) * -110px);
+  opacity: calc(1 - var(--hero-scroll, 0) * 1.25);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// A soft shadow keeps the name readable where it crosses the bright 3D shapes.
+.about-section .content h1,
+.about-section .content p {
+  text-shadow: 0 2px 18px rgba(13, 17, 22, 0.85);
+}
+
+.light-mode .about-section .content h1,
+.light-mode .about-section .content p {
+  text-shadow: 0 2px 18px rgba(248, 249, 250, 0.9);
+}
+
+.about-section.hero-3d--grab {
+  cursor: grab;
+  user-select: none;
+}
+
+.about-section.hero-3d--grabbing,
+.about-section.hero-3d--grabbing * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+// ---------- Name: letters flip up in 3D when the page loads ----------
+
+.hero-name__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-name__char {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  animation: hero-char-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(250ms + var(--char-index, 0) * 45ms);
+}
+
+@keyframes hero-char-in {
+  from {
+    opacity: 0;
+    // perspective() inside the transform gives each letter its own 3D depth.
+    transform: perspective(600px) translate3d(0, 0.35em, -0.6em) rotateX(-90deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Pause button and hint ----------
+
+.hero-3d__controls {
+  position: absolute;
+  right: 24px;
+  // 24px above the bottom of the screen, even when the hero is taller than the screen.
+  bottom: max(24px, calc(100% - 100vh + 64px + 24px));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-3d__hint {
+  font-family: "Lato", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.6);
+  animation: hero-hint-in 0.8s ease 1.5s both;
+}
+
+@keyframes hero-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-3d__toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(13, 17, 22, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: rgba(80, 0, 202, 0.6);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b980ff;
+    outline-offset: 3px;
+  }
+
+  svg {
+    color: inherit;
+  }
+}
+
+.light-mode {
+  .hero-3d__hint {
+    color: rgba(13, 17, 22, 0.6);
+  }
+
+  .hero-3d__toggle {
+    color: #0d1116;
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(13, 17, 22, 0.15);
+
+    &:hover {
+      color: #fff;
+      background: #5000ca;
+    }
+  }
+}
+
+// ---------- Reduced motion: nothing moves ----------
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name__char,
+  .hero-3d__hint {
+    animation: none;
+  }
+
+  .hero-3d__bg,
+  .hero-3d__fallback,
+  .hero-3d__scene {
+    transition: none;
+  }
+}
