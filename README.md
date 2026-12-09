@@ -50,7 +50,3 @@ npm run deploy   # builds the site and publishes it to GitHub Pages (gh-pages br
 - `src/three/`: the 3D hero scene
 - `src/components/TiltCard.tsx`: the tilting cards
 - `src/hooks/useScroll3D.ts`: the scroll effects
-
-## Credits
-
-Based on the open-source [React portfolio template](https://github.com/yujisatojr/react-portfolio-template) by Yuji Sato (MIT License, see `LICENSE`).
