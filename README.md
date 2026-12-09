@@ -1,102 +1,56 @@
-# Developer Portfolio Template 🚀
+# Phani Rishindra · Portfolio
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Node.js](https://img.shields.io/badge/Node%20js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+**Live site: https://phanirishindra.github.io/**
 
-## What is this?
+My personal portfolio. I'm a 4th-year B.Tech CSE student at KL University (Vijayawada, India). The site shows my expertise, education and experience, and projects, and has a way to contact me.
 
-This simple portfolio template is designed to showcase your past projects, career history, skill sets, and more.
-
-View the [Demo](https://yujisatojr.github.io/react-portfolio-template/).
-
-**This template is free to use, and no attribution is required.** You can fork or download this repository to customize it for your own use. Please don't forget to leave a ⭐ if you like this portfolio!
-
-![screenshot](./src/assets//images/screenshot.png)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Three.js](https://img.shields.io/badge/three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 
 ## Features
 
-✅ Open source (free to use, no attribution required)  
-✅ Responsive design & mobile-friendly  
-✅ Supports both dark and light modes  
-✅ Highly customizable multi-component layout  
-✅ Built with modern technologies (React, TypeScript, JavaScript, and SCSS)  
-✅ Interactive 3D hero, tilting cards and 3D scroll transitions (three.js)  
+- **Interactive 3D hero** built with three.js: a glowing "link graph" globe with data packets crawling along its links, a 3D wave ribbon and a field of stars. The scene follows the mouse, you can drag the globe to spin it, and it sinks away as you scroll.
+- **3D tilt cards**: skill and project cards tilt toward the mouse, with a light reflection and layered depth.
+- **Scroll-driven 3D transitions**: headings stand up and cards rise into place as you scroll, and timeline cards swing open.
+- **Dark and light modes**, responsive layout.
 
-## 3D effects
+### Performance and accessibility
 
-- **Hero scene**: a glowing "link graph" globe, with data packets crawling along its links, floats over a 3D version of the purple wave artwork and a field of stars. The scene follows the mouse, you can drag the globe to spin it, and it sinks away as you scroll down.
-- **Tilt cards**: skill and project cards tilt toward the mouse, with a soft light reflection and layers that float at different depths.
-- **Scroll transitions**: section headings stand up and cards rise into place in 3D as you scroll. Timeline cards swing open like doors.
+- The 3D code is a separate download that loads only after the page is shown, and only on devices that can handle it.
+- Phones, tablets, small windows, low-end devices and browsers without hardware WebGL 2 get a still picture instead.
+- The scene pauses when it's off screen or the tab is hidden, and there's a pause button. It lowers its resolution by itself if the frame rate drops.
+- It respects the system's reduced-motion setting.
+- Add `?3d=off` to the address to force the still version, or `?3d=on` to force 3D on.
 
-Performance and accessibility:
+## Projects featured
 
-- The 3D code is a separate download that loads only after the page is shown, and only on computers that can handle it. Phones, tablets, small windows, low-end devices and browsers without hardware-accelerated WebGL 2 get a still picture instead.
-- The scene stops drawing when it is scrolled out of view, when the browser tab is hidden, or when you press the pause button at the bottom right of the hero. It lowers its resolution by itself if the frame rate drops.
-- If your system asks for reduced motion (Windows: Settings > Accessibility > Visual effects > Animation effects off), the 3D animations are switched off.
-- Add `?3d=off` to the address (for example `http://localhost:3000/?3d=off`) to always show the still version, or `?3d=on` to force the 3D scene on.
+- [Vectorless RAG System](https://github.com/phanirishindra/vector): RAG with BM25 search and graph-based re-ranking, no vector database
+- [Vector-Less: Local LLM RAG](https://github.com/phanirishindra/vector-less): local Qwen model via llama.cpp, zero embeddings
+- [Crawl-Prune](https://github.com/phanirishindra/crawl-prune): crawls a site and saves clean Markdown
+- [HTML Pruning Dataset Pipeline](https://github.com/phanirishindra/pruning-html): prunes HTML and processes it with the Hugging Face Inference API
+- [ZentraaHub Website](https://github.com/phanirishindra/zentraahub): company website with React, Vite and Tailwind CSS
 
-The 3D scene is in `src/three/`, the hero background in `src/components/Hero3D.tsx`, the tilt cards in `src/components/TiltCard.tsx` and the scroll effects in `src/hooks/useScroll3D.ts`.
+## Run it locally
 
-## Quick Setup
+You need [Node.js](https://nodejs.org/).
 
-1. Ensure you have [Node.js](https://nodejs.org/) installed. Check your installation by running:
+```bash
+npm install
+npm start        # opens http://localhost:3000
+```
 
-    ```bash
-    node -v
-    ```
+## Publish updates
 
-2. In the project directory, install dependencies:
+```bash
+npm run deploy   # builds the site and publishes it to GitHub Pages (gh-pages branch)
+```
 
-    ```bash
-    npm install
-    ```
+## Where things are
 
-3. Start the development server:
+- `src/components/`: page sections (hero, expertise, timeline, projects, contact)
+- `src/three/`: the 3D hero scene
+- `src/components/TiltCard.tsx`: the tilting cards
+- `src/hooks/useScroll3D.ts`: the scroll effects
 
-    ```bash
-    npm start
-    ```
+## Credits
 
-4. Open [http://localhost:3000](http://localhost:3000) to view the app in the browser.
-
-5. Customize the template by navigating to the `/src/components` directory. Modify texts, pictures, and other information as needed.
-
-The page will reload if you make edits, and you will see any lint errors in the console.
-
-If you are interested in creating a mockup image like the ones from the personal projects section, I recommend [Genmoo](https://gemoo.com/tools/browser-mockup-generator/). This website lets you generate sleek looking browser mockups for free.
-
-## Deployment
-
-You can choose your preferred service (e.g., [Netlify](https://www.netlify.com/), [Render](https://render.com/), [Heroku](https://www.heroku.com/)) for deployment. One of the easiest ways to host this portfolio is using GitHub Pages. Follow the instructions below for a production deploy.
-
-1. **Set Up GitHub Repository**
-
-    Create a new repository on GitHub for your portfolio app.
-
-2. **Configure `package.json`**
-
-    Edit the following properties in your `package.json` file:
-
-    ```json
-    {
-        "homepage": "https://yourusername.github.io/your-repo-name",
-        "scripts": {
-            "predeploy": "npm run build",
-            "deploy": "gh-pages -d build",
-            ...
-        }
-    }
-    ```
-
-    Replace `yourusername` with your GitHub username and `your-repo-name` with the name of your GitHub repository.
-
-3. **Deploy to GitHub Pages**
-
-    Run the following command to deploy your app:
-
-    ```bash
-    npm run deploy
-    ```
-
-4. **Access Your Deployed App**
-
-    After successfully deploying, you can access your app at `https://yourusername.github.io/your-repo-name`.
+Based on the open-source [React portfolio template](https://github.com/yujisatojr/react-portfolio-template) by Yuji Sato (MIT License, see `LICENSE`).
