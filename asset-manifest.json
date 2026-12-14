@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.d1ab520d.css",
-    "main.js": "./static/js/main.920d537f.js",
+    "main.css": "./static/css/main.a9056afe.css",
+    "main.js": "./static/js/main.6ccc176c.js",
     "hero-3d.js": "./static/js/hero-3d.d8c19aaf.chunk.js",
     "world-3d.js": "./static/js/world-3d.67b4cdd5.chunk.js",
     "static/js/453.b05d8aa5.chunk.js": "./static/js/453.b05d8aa5.chunk.js",
@@ -14,15 +14,15 @@
     "static/media/proj-zentraa.png": "./static/media/proj-zentraa.e8452b020f96d8cd1818.png",
     "static/media/proj-pruning.png": "./static/media/proj-pruning.75a02fce76095dda8c5d.png",
     "index.html": "./index.html",
-    "main.d1ab520d.css.map": "./static/css/main.d1ab520d.css.map",
-    "main.920d537f.js.map": "./static/js/main.920d537f.js.map",
+    "main.a9056afe.css.map": "./static/css/main.a9056afe.css.map",
+    "main.6ccc176c.js.map": "./static/js/main.6ccc176c.js.map",
     "hero-3d.d8c19aaf.chunk.js.map": "./static/js/hero-3d.d8c19aaf.chunk.js.map",
     "world-3d.67b4cdd5.chunk.js.map": "./static/js/world-3d.67b4cdd5.chunk.js.map",
     "453.b05d8aa5.chunk.js.map": "./static/js/453.b05d8aa5.chunk.js.map",
     "408.7c8e32b2.chunk.js.map": "./static/js/408.7c8e32b2.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d1ab520d.css",
-    "static/js/main.920d537f.js"
+    "static/css/main.a9056afe.css",
+    "static/js/main.6ccc176c.js"
   ]
 }
